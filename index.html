@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FacturaPro - Gestion de Facturation</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="gestion.css">
+     <script type="module" src="gestion.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="logo">
+                <i class="fas fa-file-invoice-dollar fa-2x"></i>
+                <h1>FacturaPro</h1>
+            </div>
+            <ul class="menu">
+                <li class="menu-item active" data-tab="dashboard">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Tableau de bord</span>
+                </li>
+                <li class="menu-item" data-tab="invoices">
+                    <i class="fas fa-file-invoice"></i>
+                    <span>Factures</span>
+                </li>
+                <li class="menu-item" data-tab="clients">
+                    <i class="fas fa-users"></i>
+                    <span>Clients</span>
+                </li>
+                <li class="menu-item" data-tab="products">
+                    <i class="fas fa-boxes"></i>
+                    <span>Produits</span>
+                </li>
+                <li class="menu-item" data-tab="reports">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Rapports</span>
+                </li>
+                <li class="menu-item" data-tab="settings">
+                    <i class="fas fa-cog"></i>
+                    <span>Paramètres</span>
+                </li>  
+            </ul>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="header">
+                <h2 id="page-title">Tableau de bord</h2>
+                <div class="user-info">
+                    <div class="user-avatar">AN</div>
+                    <span>Aristide Nna</span>
+                </div>
+            </div>
+
+            <!-- Dashboard Tab -->
+            <div id="dashboard" class="tab-content active">
+                <div class="cards-container">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Chiffre d'affaires</h3>
+                            <div class="card-icon primary">
+                                <i class="fas fa-euro-sign"></i>
+                            </div>
+                        </div>
+                        <div class="card-value">120 450 FCFA</div>
+                        <div class="card-title">Ce mois-ci</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Factures en attente</h3>
+                            <div class="card-icon warning">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                        </div>
+                        <div class="card-value">8</div>
+                        <div class="card-title">En attente de paiement</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Factures payées</h3>
+                            <div class="card-icon success">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                        </div>
+                        <div class="card-value">24</div>
+                        <div class="card-title">Ce mois-ci</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Factures en retard</h3>
+                            <div class="card-icon danger">
+                                <i class="fas fa-exclamation-circle"></i>
+                            </div>
+                        </div>
+                        <div class="card-value">3</div>
+                        <div class="card-title">En retard de paiement</div>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <div class="d-flex justify-between align-center mb-20">
+                        <h3>Factures récentes</h3>
+                        <button class="btn btn-primary" id="add-invoice-btn">
+                            <i class="fas fa-plus"></i> Nouvelle facture
+                        </button>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>N° Facture</th>
+                                <th>Client</th>
+                                <th>Date</th>
+                                <th>Échéance</th>
+                                <th>Montant</th>
+                                <th>Statut</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="invoices-table-body">
+                            <!-- Les données seront insérées ici par JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Invoices Tab -->
+            <div id="invoices" class="tab-content">
+                <div class="d-flex justify-between align-center mb-20">
+                    <h3>Gestion des factures</h3>
+                    <button class="btn btn-primary" id="add-invoice-btn-2">
+                        <i class="fas fa-plus"></i> Nouvelle facture
+                    </button>
+                </div>
+                
+                <div class="tabs">
+                    <div class="tab active" data-invoice-tab="all">Toutes les factures</div>
+                    <div class="tab" data-invoice-tab="pending">En attente</div>
+                    <div class="tab" data-invoice-tab="paid">Payées</div>
+                    <div class="tab" data-invoice-tab="overdue">En retard</div>
+                </div>
+                
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>N° Facture</th>
+                                <th>Client</th>
+                                <th>Date</th>
+                                <th>Échéance</th>
+                                <th>Montant</th>
+                                <th>Statut</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="all-invoices-table-body">
+                            <!-- Les données seront insérées ici par JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Clients Tab -->
+            <div id="clients" class="tab-content">
+                <div class="d-flex justify-between align-center mb-20">
+                    <h3>Gestion des clients</h3>
+                    <button class="btn btn-primary" id="add-client-btn">
+                        <i class="fas fa-plus"></i> Nouveau client
+                    </button>
+                </div>
+                
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nom</th>
+                                <th>Email</th>
+                                <th>Téléphone</th>
+                                <th>Adresse</th>
+                                <th>Factures</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="clients-table-body">
+                            <!-- Les données seront insérées ici par JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Products Tab -->
+            <div id="products" class="tab-content">
+                <div class="d-flex justify-between align-center mb-20">
+                    <h3>Gestion des produits</h3>
+                    <button class="btn btn-primary" id="add-product-btn">
+                        <i class="fas fa-plus"></i> Nouveau produit
+                    </button>
+                </div>
+                
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Référence</th>
+                                <th>Nom</th>
+                                <th>Description</th>
+                                <th>Prix unitaire</th>
+                                <th>Stock</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="products-table-body">
+                            <!-- Les données seront insérées ici par JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Reports Tab -->
+            <div id="reports" class="tab-content">
+                <h3 class="mb-20">Rapports et statistiques</h3>
+                
+                <div class="cards-container">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Revenus mensuels</h3>
+                            <div class="card-icon primary">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                        </div>
+                        <div class="card-value">1 200 450 FCFA</div>
+                        <div class="card-title">+15% par rapport au mois dernier</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Clients actifs</h3>
+                            <div class="card-icon success">
+                                <i class="fas fa-user-check"></i>
+                            </div>
+                        </div>
+                        <div class="card-value">42</div>
+                        <div class="card-title">+5 ce mois-ci</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Taux de conversion</h3>
+                            <div class="card-icon warning">
+                                <i class="fas fa-percentage"></i>
+                            </div>
+                        </div>
+                        <div class="card-value">78%</div>
+                        <div class="card-title">Factures payées / total</div>
+                    </div>
+                </div>
+                
+                <div class="table-container">
+                    <h3 class="mb-20">Factures par statut</h3>
+                    <canvas id="invoice-chart" width="400" height="200"></canvas>
+                </div>
+            </div>
+
+            <!-- Settings Tab -->
+            <div id="settings" class="tab-content">
+                <h3 class="mb-20">Paramètres de l'application</h3>
+                
+                <div class="form-container">
+                    <h4 class="mb-20">Informations de l'entreprise</h4>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="company-name">Nom de l'entreprise</label>
+                            <input type="text" id="company-name" class="form-control" value="Innova Tech cam">
+                        </div>
+                        <div class="form-group">
+                            <label for="siret">SIRET</label>
+                            <input type="text" id="siret" class="form-control" value="123 456 789 00012">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="address">Adresse</label>
+                            <input type="text" id="address" class="form-control" value="123 Rue Toyota">
+                        </div>
+                        <div class="form-group">
+                            <label for="postal-code">Code postal</label>
+                            <input type="text" id="postal-code" class="form-control" value="124 Douala">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="city">Ville</label>
+                            <input type="text" id="city" class="form-control" value="Douala">
+                        </div>
+                        <div class="form-group">
+                            <label for="country">Pays</label>
+                            <input type="text" id="country" class="form-control" value="Cameroun">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="phone">Téléphone</label>
+                            <input type="text" id="phone" class="form-control" value="+237 6 97 40 26 28">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" class="form-control" value="innovatech@gmaile.com">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="website">Site web</label>
+                        <input type="text" id="website" class="form-control" value="www.innovaTech.com">
+                    </div>
+                    
+                    <div class="text-right">
+                        <button class="btn btn-primary">Enregistrer les modifications</button>
+                    </div>
+                </div>
+                
+                <div class="form-container">
+                    <h4 class="mb-20">Préférences de facturation</h4>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="currency">Devise</label>
+                            <select id="currency" class="form-control">
+                                 <option value="GBP">Fcfa (f)</option>
+                                <option value="EUR" selected>Euro (€)</option>
+                                <option value="USD">Dollar ($)</option>
+                                <option value="GBP">Livre (£)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="tax-rate">Taux de TVA (%)</label>
+                            <input type="number" id="tax-rate" class="form-control" value="19.25" min="0" max="100">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="payment-terms">Délai de paiement (jours)</label>
+                            <input type="number" id="payment-terms" class="form-control" value="30" min="1">
+                        </div>
+                        <div class="form-group">
+                            <label for="invoice-prefix">Préfixe des factures</label>
+                            <input type="text" id="invoice-prefix" class="form-control" value="FAC-">
+                        </div>
+                    </div>
+                    
+                    <div class="text-right">
+                        <button class="btn btn-primary">Enregistrer les préférences</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Invoice Modal -->
+    <div id="invoice-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="invoice-modal-title">Nouvelle facture</h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="invoice-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="client-select">Client</label>
+                            <select id="client-select" class="form-control" required>
+                                <option value="">Sélectionner un client</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="invoice-date">Date de facturation</label>
+                            <input type="date" id="invoice-date" class="form-control" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="due-date">Date d'échéance</label>
+                            <input type="date" id="due-date" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="invoice-status">Statut</label>
+                            <select id="invoice-status" class="form-control" required>
+                                <option value="pending">En attente</option>
+                                <option value="paid">Payée</option>
+                                <option value="overdue">En retard</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <h4 class="mb-20">Articles</h4>
+                    <div id="invoice-items">
+                        <div class="invoice-item form-row">
+                            <div class="form-group" style="flex: 2;">
+                                <label>Description</label>
+                                <input type="text" class="form-control item-description" placeholder="Description de l'article" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Quantité</label>
+                                <input type="number" class="form-control item-quantity" min="1" value="1" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Prix unitaire (f)</label>
+                                <input type="number" class="form-control item-price" min="0" step="0.01" required>
+                            </div>
+                            <div class="form-group" style="flex: 0.5; align-self: flex-end;">
+                                <button type="button" class="btn btn-danger btn-sm remove-item" style="margin-top: 24px;">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="text-right mb-20">
+                        <button type="button" class="btn btn-outline" id="add-item-btn">
+                            <i class="fas fa-plus"></i> Ajouter un article
+                        </button>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="notes">Notes</label>
+                            <textarea id="notes" class="form-control" rows="3" placeholder="Notes supplémentaires..."></textarea>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" id="cancel-invoice-btn">Annuler</button>
+                <button class="btn btn-primary" id="save-invoice-btn">Enregistrer la facture</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Client Modal -->
+    <div id="client-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="client-modal-title">Nouveau client</h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="client-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="client-name">Nom</label>
+                            <input type="text" id="client-name" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="client-email">Email</label>
+                            <input type="email" id="client-email" class="form-control" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="client-phone">Téléphone</label>
+                            <input type="text" id="client-phone" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label for="client-company">Entreprise</label>
+                            <input type="text" id="client-company" class="form-control">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="client-address">Adresse</label>
+                        <input type="text" id="client-address" class="form-control">
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="client-city">Ville</label>
+                            <input type="text" id="client-city" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label for="client-postal-code">Code postal</label>
+                            <input type="text" id="client-postal-code" class="form-control">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="client-country">Pays</label>
+                        <input type="text" id="client-country" class="form-control" value="Cameroun">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" id="cancel-client-btn">Annuler</button>
+                <button class="btn btn-primary" id="save-client-btn">Enregistrer le client</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Modal -->
+    <div id="product-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="product-modal-title">Nouveau produit</h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="product-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="product-reference">Référence</label>
+                            <input type="text" id="product-reference" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="product-name">Nom</label>
+                            <input type="text" id="product-name" class="form-control" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="product-description">Description</label>
+                        <textarea id="product-description" class="form-control" rows="3"></textarea>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="product-price">Prix unitaire (f)</label>
+                            <input type="number" id="product-price" class="form-control" min="0" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="product-stock">Stock</label>
+                            <input type="number" id="product-stock" class="form-control" min="0" value="0">
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" id="cancel-product-btn">Annuler</button>
+                <button class="btn btn-primary" id="save-product-btn">Enregistrer le produit</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Invoice Preview Modal -->
+    <div id="invoice-preview-modal" class="modal">
+        <div class="modal-content" style="max-width: 800px;">
+            <div class="modal-header">
+                <h3>Aperçu de la facture</h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="invoice-preview">
+                    <div class="invoice-header">
+                        <div>
+                            <h2>FacturaPro</h2>
+                            <p>123 Rue Toyota<br>126 Douala, Cameroun</p>
+                        </div>
+                        <div>
+                            <h2>FACTURE</h2>
+                            <p>N°: <span id="preview-invoice-number">FAC-2024-001</span></p>
+                            <p>Date: <span id="preview-invoice-date">15/06/2025</span></p>
+                        </div>
+                    </div>
+                    
+                    <div class="invoice-details">
+                        <div>
+                            <h4>Facturé à:</h4>
+                            <p id="preview-client-details">Client Name<br>Client Address</p>
+                        </div>
+                        <div>
+                            <h4>Détails de paiement:</h4>
+                            <p>Échéance: <span id="preview-due-date">15/07/2023</span></p>
+                            <p>Statut: <span id="preview-status">En attente</span></p>
+                        </div>
+                    </div>
+                    
+                    <table class="invoice-items">
+                        <thead>
+                            <tr>
+                                <th>Description</th>
+                                <th>Quantité</th>
+                                <th>Prix unitaire</th>
+                                <th>Total</th>
+                            </tr>
+                        </thead>
+                        <tbody id="preview-items-body">
+                            <!-- Items will be inserted here -->
+                        </tbody>
+                    </table>
+                    
+                    <table class="invoice-totals">
+                        <tr>
+                            <td>Sous-total:</td>
+                            <td id="preview-subtotal">0.00 fcfa</td>
+                        </tr>
+                        <tr>
+                            <td>TVA (20%):</td>
+                            <td id="preview-tax">0.00 fcfa</td>
+                        </tr>
+                        <tr>
+                            <td>Total:</td>
+                            <td id="preview-total">0.00 fcfa</td>
+                        </tr>
+                    </table>
+                    
+                    <div class="mt-20">
+                        <p id="preview-notes">Notes: Aucune note.</p>
+E                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" id="close-preview-btn">Fermer</button>
+                <button class="btn btn-primary" id="print-invoice-btn">
+                    <i class="fas fa-print"></i> Imprimer
+                </button>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
